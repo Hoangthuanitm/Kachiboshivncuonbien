@@ -360,6 +360,37 @@ table.t th{font-size:13px;color:var(--mu);font-weight:600}
 .gd-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
 .gd-roles div{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;background:#fff}
 .gd-roles b{display:block;font-size:15px;margin-bottom:2px;color:var(--g2)}
+/* ===== Kế hoạch sản xuất (nhận từ app Kế hoạch) ===== */
+#khbar{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}#khbar:empty{display:none}
+.khc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%;text-align:left;font:inherit;border-radius:12px;padding:12px 16px;cursor:pointer;background:#fff;color:#1d2420;border:1.5px solid #c9d2cb}
+.khc>span{flex:1 1 220px;min-width:0}.khc b{display:block;font-size:17px;line-height:1.3}.khc small{display:block;font-size:14px;line-height:1.4;margin-top:2px}
+.khc i{font-style:normal;font-weight:700;border-radius:10px;padding:9px 14px;background:#e6ebe7;white-space:nowrap}
+.khc.new{background:#EDE34C;border-color:#cfc42a;color:#23310f}.khc.new i{background:#24563A;color:#fff}
+.khm{position:fixed;inset:0;z-index:800;background:rgba(15,30,20,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.khx{background:#fff;color:#1d2420;color-scheme:light;border-radius:16px;width:min(1080px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden;font-size:16px;line-height:1.4}
+.khh{display:flex;align-items:center;gap:10px;background:#24563A;color:#fff;padding:12px 16px}.khh b{flex:1;font-size:18px}.khh button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:17px;cursor:pointer}
+.khb{padding:16px;overflow:auto;display:grid;align-content:start;grid-auto-rows:max-content;gap:14px;grid-template-columns:minmax(0,1fr)}
+.khp{display:flex;flex-wrap:wrap;gap:8px}.khp button{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid #a9b6ac;background:#fff;color:#1d2420;cursor:pointer}.khp button[aria-pressed=true]{background:#24563A;border-color:#24563A;color:#fff}.khp button u{text-decoration:none;color:#8a5a00;margin-left:6px}.khp button[aria-pressed=true] u{color:#EDE34C}
+.khn{background:#EDE34C;color:#23310f;border-radius:10px;padding:12px 14px}.khn b{font-size:19px}.khn ul{margin:6px 0 0;padding-left:20px}
+.kht{text-align:center}.kht h2{margin:0;font-size:21px;line-height:1.25;text-transform:uppercase;color:#1d2420}.kht div{font-weight:600;font-size:17px;margin-top:2px}
+.khs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.khs table{border-collapse:collapse;width:100%;min-width:680px;table-layout:fixed;background:#fff;font-size:16px}
+.khs th,.khs td{border:1px solid #b9c6bc;padding:10px 7px;vertical-align:middle;overflow-wrap:break-word;white-space:normal;position:static;text-transform:none;letter-spacing:normal;color:#1d2420;text-align:left;font-size:16px}
+.khs th{background:#E2EEE6;font-size:14px;font-weight:700;padding:8px 6px;text-align:center;line-height:1.25}
+.khs .r{text-align:right}.khs .c{text-align:center}.khs .k{color:#2F6D42;font-size:20px;font-weight:800;line-height:1}
+.khs td{font-weight:400;background:#fff}.khs td.g{background:#FBF3A6}.khs tr.x td{color:#8f1d16;background:#FBE9E7;text-decoration:line-through}.khs tfoot td{border:0;font-weight:700}
+.khok{color:#1d5a35;font-weight:700}.khmu{color:#4f5b53;font-size:15px}
+.wrap>#khbar{margin-bottom:16px}.khf{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #dde3de;padding-top:14px}.khf label{display:grid;gap:5px;font-weight:600;font-size:15px;min-width:0}
+.khf select,.khf input{width:100%;min-width:0;min-height:50px;font:inherit;font-size:16px!important;padding:8px 12px;border:1.5px solid #a9b6ac;border-radius:10px;background:#fff;color:#1d2420;box-sizing:border-box}
+.khf button{grid-column:1/-1;min-height:54px;border:0;border-radius:12px;background:#2F6D42;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}.khf button:disabled{opacity:.5}
+.khe{grid-column:1/-1;background:#FBE0DD;color:#8f1d16;font-weight:600;border-radius:10px;padding:10px 14px}.khe:empty{display:none}
+@media (max-width:560px){.khm{padding:0;align-items:flex-end}.khx{border-radius:16px 16px 0 0;max-height:94vh;max-height:94dvh}.khf{grid-template-columns:minmax(0,1fr)}.khb{padding:14px 12px calc(16px + env(safe-area-inset-bottom))}.kht h2{font-size:18px}.kht div{font-size:15px}}
+.khx.inl{width:100%;max-height:none;border:1px solid #d3dad5;border-radius:14px}.khx.inl .khb{overflow:visible}
+.khtab.on{background:#EDE34C!important;color:#23310f!important}.khtab.on .badge{background:#bb261e;color:#fff}
+main.wrap:has(> #tab-khplan:not([hidden])){max-width:1100px}
+@media print{#khbar,.khm{display:none!important}}
+#khbar{margin-bottom:12px}
+nav.bn button.khtab.new{background:#FBF3A6;color:#24563A}
 </style>
 </head>
 <body>
@@ -370,7 +401,7 @@ table.t th{font-size:13px;color:var(--mu);font-weight:600}
 <script>
 "use strict";
 /* ================== CẤU HÌNH ================== */
-const VERSION = "26/11/2026 15:30";
+const VERSION = "18/12/2026 08:30";
 const COLLECTION = "kachiboshicuonbien";              // collection riêng của app Máy may
 const firebaseConfig = {   // project kachiboshivn (app Máy may)
   apiKey: "AIzaSyDeL5Kyz72Y3PAH6A3bQghDPGbK0oEKWE4",
@@ -740,6 +771,7 @@ function go(view, p, replace){
 }
 function back(){ ((history.state && history.state.d) || 0) > 0 ? history.back() : go("home", {}, true); }
 const NAV_W = [["home","home","Trang chủ"],["knit","sew","Máy may"],["daily","list","Cuối ngày"],["incidents","alert","Sự cố"],["me","user","Tôi"]];
+const NAV_D = [NAV_W[0], ["khplan","cal","Kế hoạch"]].concat(NAV_W.slice(1));   // iPad máy
 const NAV_M = [["home","home","Trang chủ"],["knit","sew","Máy may"],["daily","list","Cuối ngày"],["incidents","alert","Sự cố"],["report","chart","Báo cáo"]];
 window.addEventListener("popstate", e => {
   if (SCAN.on){ closeScan(true); return; }
@@ -757,7 +789,7 @@ function render(keepScroll){
   const v = VIEWS[V.view] || VIEWS.home;
   if ((v.mgr && !isViewer()) || (isDirector() && v.noDir)){ V = {view: "home", p: {}}; return render(); }
   const y = window.scrollY;
-  const nav = isViewer() ? NAV_M : NAV_W;
+  const nav = isViewer() ? NAV_M : isDevice() ? NAV_D : NAV_W;
   const isRoot = nav.some(n => n[0] === V.view);
   $("#app").innerHTML =
     '<header class="top">' +
@@ -767,20 +799,21 @@ function render(keepScroll){
       '<button class="hb" onclick="setLang(LANG===\'vi\'?\'ja\':\'vi\')">' + (LANG === "vi" ? "日本語" : "Tiếng Việt") + '</button>' +
       (isViewer() ? '<button class="hb" onclick="go(\'more\')" aria-label="menu">' + ic("user") + '</button>' : "") +
     '</header>' + viewBar() +
-    '<main id="main" class="' + (v.wide ? "wide " : "") + "v-" + V.view + '">' + v.html() + '</main>' +
+    '<main id="main" class="' + (v.wide ? "wide " : "") + "v-" + V.view + '">' + (isRoot ? '<div id="khbar"></div>' : "") + v.html() + '</main>' +
     '<nav class="bn" id="nav"></nav>';
-  renderChrome();
+  renderChrome(); KH.refresh();
   if (v.after) v.after();
   if (keepScroll) window.scrollTo(0, y);
 }
 function renderChrome(){
   const n = $("#nav"); if (!n) return;
-  const nav = isViewer() ? NAV_M : NAV_W;
+  const nav = isViewer() ? NAV_M : isDevice() ? NAV_D : NAV_W;
   const b = buckets();
   const badge = {incidents: Object.keys(S.incOpen).length};
   if (canFinal()) badge.home = Object.values(S.incPend).filter(isPend).length;
-  n.innerHTML = nav.map(x => '<button class="' + (V.view === x[0] ? "on" : "") + '" onclick="go(\'' + x[0] + '\')">' + ic(x[1]) + esc(T(x[2])) +
+  n.innerHTML = nav.map(x => '<button class="' + (x[0] === "khplan" ? "khtab " : "") + (V.view === x[0] ? "on" : "") + '" onclick="go(\'' + x[0] + '\')">' + ic(x[1]) + esc(T(x[2])) +
     (badge[x[0]] ? '<span class="bd">' + badge[x[0]] + '</span>' : "") + '</button>').join("");
+  if (isDevice()) KH.paint();
   const d = $("#netdot"); if (d) d.className = "dot " + (navigator.onLine ? "" : "off");
 }
 window.addEventListener("online", () => { renderChrome(); toast(T("Đã có mạng trở lại, đang gửi dữ liệu…"), "ok"); });
@@ -934,6 +967,7 @@ VIEWS.home = {wide: true, live: true, html(){
   h += '</div></div>';
   return h;
 }};
+VIEWS.khplan = {wide: true, title: () => T("Kế hoạch sản xuất"), html(){ if (!isDevice()){ setTimeout(() => { if (V.view === "khplan") go("home", {}, true); }, 0); return ""; } return '<div id="khPage"></div>'; }};
 /* Một dòng chờ duyệt: bấm để xem chi tiết, nút Duyệt ở bên phải */
 /* Dòng gọn (1 hàng) cho Chờ duyệt / Đã duyệt ở Trang chủ */
 const cTime = t => t ? fmtDT(t) : "";
@@ -2844,7 +2878,7 @@ function connErr(code){
     '<button class="btn sm r" style="margin-top:8px;width:100%" onclick="location.reload()">' + esc(T("Thử lại")) + '</button></div>';
 }
 function loginScreen(first, err){
-  stopLive();
+  stopLive(); KH.refresh();
   const last = lsGet("mm_last") || "";
   $("#app").innerHTML = '<div class="login"><img class="logo" src="' + LOGO + '" alt="Kachiboshi">' +
     '<h1>' + esc(T("Quản lý máy may")) + '</h1><div class="sub">' + esc(first ? T("Lần đầu sử dụng: tạo tài khoản Quản trị") : T("Đăng nhập bằng mã nhân viên và mã PIN")) + '</div>' + (err ? '<div id="connerr">' + connErr(err) + '</div>' : '<div id="connerr"></div>') +
@@ -2888,6 +2922,110 @@ function logout(){
   lsSet("mm_sess", null); lsSet("mm_view", null); S.real = null; S.viewAs = ""; S.user = null; S.acc = {}; F = {}; stopLive(); loginScreen(false);
 }
 
+/* ================== KẾ HOẠCH SẢN XUẤT (nối với app Kế hoạch) ==================
+   Dữ liệu nằm ở project meeting-notes-hub, collection kachiboshikehoach, tách hẳn dữ liệu của app này.
+   Đọc:  plan_{thứ hai}_{khu vực} của tuần này và tuần sau, chỉ các khu vực người dùng phụ trách.
+   Ghi:  chỉ trường "ack" (xác nhận của tổ trưởng) vào plan_… và hist_… của đúng lần gửi đang xem.
+   Khối này giống nhau ở 3 app Cuốn biên, PVC, Cao su. Phần riêng của từng app truyền vào qua A. */
+const KHM = A => {
+  const CFG = {apiKey:"AIzaSyDopqC4PRNCnO2GzKUAUCn21maUjhjK2M8", authDomain:"meeting-notes-hub.firebaseapp.com", projectId:"meeting-notes-hub", storageBucket:"meeting-notes-hub.firebasestorage.app", messagingSenderId:"107146950306", appId:"1:107146950306:web:d4fcf206065f8bd74e49fb"}, CN = "kachiboshikehoach";
+  const AN = {may:"Cuốn biên", pvc1:"PVC 1", pvc2:"PVC 2", pvc3:"PVC 3", pvclg:"PVC logo", pvctd:"PVC tự động", cs1:"Cao su 1", cs2:"Cao su 2", cs3:"Cao su 3"}, FL = {keo:"Quét keo đầu ngón", logo:"Có logo", xu:"Chà xù/in 2 mặt"}, FK = Object.keys(FL);
+  const J = {"Cuốn biên":"縁かがり","PVC logo":"PVCロゴ","PVC tự động":"PVC自動","Cao su 1":"ゴム 1","Cao su 2":"ゴム 2","Cao su 3":"ゴム 3","Tên sản phẩm":"製品名","Mã hàng":"品番","Số lượng (tá)":"数量（打）","Quét keo đầu ngón":"指先接着","Có logo":"ロゴ有","Chà xù/in 2 mặt":"起毛／両面加工","Số ngày thực hiện (ngày)":"所要日数（日）","Ghi chú":"備考","Tổng số ngày":"合計日数",
+    "Kế hoạch sản xuất":"生産計画","Kế hoạch sản xuất tổ {a}":"生産計画　{a}班","Từ":"","đến":"～","({n} ngày)":"（{n}日間）","Có kế hoạch mới":"新しい計画があります","Kế hoạch đã thay đổi":"計画が変更されました","Kế hoạch đã huỷ":"計画が取り消されました","Quản đốc đã bỏ toàn bộ kế hoạch của tuần này.":"工場長がこの週の計画をすべて取り消しました。","Tuần này":"今週","Tuần sau":"来週","Tuần {d}":"{d}の週","Xem và xác nhận":"確認する","Xem":"見る","{n} đã xác nhận {t}":"{n} 確認済み {t}","Chờ tổ trưởng xác nhận":"班長の確認待ち","{n} khu vực chờ tổ trưởng xác nhận":"{n}班が班長の確認待ち","Tổ trưởng đã xác nhận đủ":"全班 確認済み","{n} gửi lúc {t}":"{n} 送信 {t}",
+    "Tổ trưởng xác nhận":"確認する班長","— Chọn tên —":"— 名前を選択 —","Mã PIN":"PIN","Mật khẩu tài khoản":"アカウントのパスワード","Xác nhận đã nhận kế hoạch":"計画の受領を確認","Đang lưu…":"保存中…","Hãy chọn tên tổ trưởng.":"班長を選択してください。","Hãy nhập mã PIN.":"PINを入力してください。","Hãy nhập mật khẩu.":"パスワードを入力してください。","Sai mã PIN. Kế hoạch chưa được xác nhận.":"PINが違います。計画はまだ確認されていません。","Sai mật khẩu. Kế hoạch chưa được xác nhận.":"パスワードが違います。計画はまだ確認されていません。","Nhập sai nhiều lần. Chờ 1 phút rồi thử lại.":"入力ミスが続きました。1分後に再試行してください。","Quản đốc vừa sửa kế hoạch. Hãy xem lại bảng rồi xác nhận.":"工場長が計画を修正しました。表を見直してから確認してください。","{a}: {n} đã xác nhận kế hoạch.":"{a}：{n}が計画を確認しました。","Đã lưu xác nhận. Có mạng sẽ tự gửi cho quản đốc.":"確認を保存しました。接続後に自動送信します。","Chưa lưu được xác nhận. Kiểm tra mạng rồi thử lại.":"確認を保存できません。通信を確認してください。","Firestore từ chối. Cần mở quyền cho collection {c}.":"Firestoreに拒否されました。コレクション {c} の権限を設定してください。","Khu vực này chưa có tổ trưởng phụ trách. Quản đốc gán tổ trưởng trong phần Tài khoản.":"この班の担当班長が未設定です。工場長がアカウント画面で設定してください。","Đóng":"閉じる","Chưa có kế hoạch cho tuần này và tuần sau.":"今週と来週の計画はまだありません。","Đang chờ quản đốc gửi kế hoạch.":"工場長からの計画をお待ちください。",
+    "Thêm {p}: {n}":"追加 {p}：{n}","Bỏ {p}":"取消 {p}","{p}: {o} đổi thành {n}":"{p}：{o} → {n}","{p}: đổi yêu cầu hoặc ghi chú":"{p}：条件・備考の変更","Ngày làm: {o} đổi thành {n}":"稼働日：{o} → {n}","tá":"打","đôi":"双"};
+  const T = (s, v) => { let r = A.lang()==="ja" ? (J[s] ?? s) : s; if(v) r = r.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m); return r; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const p2 = n => String(n).padStart(2,"0"), ymd = d => d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()), pd = s => { const a = s.split("-").map(Number); return new Date(a[0], a[1]-1, a[2]); }, add = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return ymd(d); };
+  const monday = () => { const t = ymd(new Date()); return add(t, -((pd(t).getDay()+6)%7)); }, dm = s => s.slice(8)+"/"+s.slice(5,7), dmy = s => dm(s)+"/"+s.slice(0,4), dow = s => { const i = pd(s).getDay(); return A.lang()==="ja" ? "日月火水木金土"[i] : i ? "T"+(i+1) : "CN"; }, tm = t => { const d = new Date(t); return p2(d.getHours())+":"+p2(d.getMinutes())+" "+p2(d.getDate())+"/"+p2(d.getMonth()+1); };
+  const num = n => n==null || isNaN(n) ? "" : Number(n).toLocaleString("en-US",{maximumFractionDigits:2}), okd = n => typeof n==="number" && n>0, qt = q => { const n = Math.round((q||0)*12), a = Math.floor(n/12), b = n%12; return [a||!b ? a.toLocaleString("en-US")+" "+T("tá") : "", b ? b+" "+T("đôi") : ""].filter(Boolean).join(" "); };
+  const fx = r => r.f || {}, sp = P => P.span || [0,5], done = P => !!(P.ack && P.ack.ver===P.ver), range = (w, s) => dm(add(w,s[0]))+" – "+dm(add(w,s[1]));
+  let DB = null, KEY = "", UN = [], PL = {}, ERR = "", D = null, fail = 0, lock = 0, retry = 0, SG = "";
+
+  async function init(){ if(DB) return;
+    try{ const app = firebase.initializeApp(CFG, "kehoach"), fs = app.firestore(); try{ await fs.enablePersistence({synchronizeTabs:true}); }catch(e){} DB = fs; }catch(e){ console.warn("kehoach", e); return; }
+    sync(); setInterval(() => { if(ERR && Date.now()>retry) KEY = ""; sync(); }, 60000); }
+  /* Chỉ nghe đúng khu vực của người đang đăng nhập, tuần này và tuần sau; đổi người, đổi máy hoặc sang tuần mới thì nghe lại */
+  function sync(){ if(!DB) return; const ar = A.areas(), k = ar.length ? A.me()+"|"+ar.join(",")+"|"+monday() : ""; if(k===KEY) return; const other = KEY.split("|")[0]!==k.split("|")[0];
+    KEY = k; UN.forEach(u => { try{ u(); }catch(e){} }); UN = []; PL = {}; ERR = ""; if(D && (!k || other)) close();
+    if(k) [monday(), add(monday(),7)].forEach(w => ar.forEach(a => { const id = w+"_"+a;
+      UN.push(DB.collection(CN).doc("plan_"+id).onSnapshot(s => { const d = s.exists ? s.data() : null; if(d && d.ver && Array.isArray(d.rows)) PL[id] = d; else delete PL[id]; ERR = ""; changed(id); },
+        e => { ERR = e && e.code || "x"; retry = Date.now()+300000; console.warn("kehoach", ERR); paint(); })); }));
+    paint(); }
+  function changed(id){ paint(); if(!D || D.busy) return; if(D.id===id && PL[id] && PL[id].ver!==D.ver){ const was = D.ver; show(id, D.who); if(was && !done(PL[id])) err(T("Quản đốc vừa sửa kế hoạch. Hãy xem lại bảng rồi xác nhận.")); } else if(D.id===id && !PL[id]) close(); else if(!typing()) draw(); }
+  const typing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest(".khf") && /INPUT|SELECT/.test(a.tagName)) || !!(D && D.pw); };
+  const ids = () => { const o = A.areas(), m = monday(); return Object.keys(PL).sort((x, y) => x.slice(0,10)<y.slice(0,10) ? -1 : x.slice(0,10)>y.slice(0,10) ? 1 : o.indexOf(x.slice(11))-o.indexOf(y.slice(11))).filter(i => (PL[i].rows.length || PL[i].ack) && i.slice(0,10)>=m); };
+  const wk = w => w===monday() ? T("Tuần này") : w===add(monday(),7) ? T("Tuần sau") : T("Tuần {d}",{d:dm(w)}), ttl = P => T(!P.rows.length ? "Kế hoạch đã huỷ" : P.ack ? "Kế hoạch đã thay đổi" : "Có kế hoạch mới");
+
+  /* Khung trên đầu trang: vàng khi có việc cần xác nhận, trắng khi chỉ để xem lại */
+  function bar(){ const L = ids(), can = A.canAck(), todo = L.filter(i => !done(PL[i]));
+    if(!L.length) return ERR==="permission-denied" && can ? '<div class="khc"><span><b>'+T("Kế hoạch sản xuất")+'</b><small>'+esc(T("Firestore từ chối. Cần mở quyền cho collection {c}.",{c:CN}))+'</small></span></div>' : "";
+    const one = (i, cls) => { const P = PL[i], w = i.slice(0,10), a = T(AN[i.slice(11)]); return '<button type="button" class="khc '+cls+'" data-kh="'+i+'"><span><b>'+(cls ? ttl(P) : T("Kế hoạch sản xuất"))+' · '+esc(a)+'</b><small>'+wk(w)+', '+range(w,sp(P))+(cls ? "" : done(P) ? ' · ✔ '+esc(T("{n} đã xác nhận {t}",{n:P.ack.by, t:tm(P.ack.at)})) : ' · '+T("Chờ tổ trưởng xác nhận"))+'</small></span><i>'+T(cls ? "Xem và xác nhận" : "Xem")+'</i></button>'; };
+    if(can && todo.length) return todo.map(i => one(i,"new")).join("")+(L.length>todo.length ? rest(L.filter(i => done(PL[i])), one) : "");
+    return rest(L, one); }
+  function rest(L, one){ if(L.length===1) return one(L[0],""); const n = L.filter(i => !done(PL[i])).length; return '<button type="button" class="khc" data-kh="'+L[0]+'"><span><b>'+T("Kế hoạch sản xuất")+'</b><small>'+T(n ? "{n} khu vực chờ tổ trưởng xác nhận" : "Tổ trưởng đã xác nhận đủ",{n})+'</small></span><i>'+T("Xem")+'</i></button>'; }
+  function paint(){ if(A.tab && A.tab() && A.badge) A.badge(); if(A.tab && A.tab()==="on" && (!D || !D.inl)) page(); const e = document.getElementById("khbar"); if(!e) return; const h = A.tab && A.tab() ? "" : bar(); if(e.__h!==h){ e.innerHTML = h; e.__h = h; } }
+
+  function diffs(P, w){ const o = P.ack, out = []; if(!o) return out; const a = new Map((o.rows||[]).map(r => [r.c,r])), b = new Map(P.rows.map(r => [r.c,r])), rg = x => dow(add(w,x[0]))+" – "+dow(add(w,x[1])), s0 = o.span||[0,5]; if(P.rows.length && String(s0)!==String(sp(P))) out.push(T("Ngày làm: {o} đổi thành {n}",{o:rg(s0), n:rg(sp(P))}));
+    const sig = (r, q) => JSON.stringify([r.p||"", FK.map(f => fx(r)[f]?1:0), q ? null : r.d??null, r.n||""]);   /* đổi số lượng thì số ngày đổi theo, không báo thêm */
+    b.forEach((r, c) => { const x = a.get(c), p = c+" "+(r.p||""); if(!x) out.push(T("Thêm {p}: {n}",{p, n:qt(r.q)})); else { if(x.q!==r.q) out.push(T("{p}: {o} đổi thành {n}",{p, o:qt(x.q), n:qt(r.q)})); if(sig(x,x.q!==r.q)!==sig(r,x.q!==r.q)) out.push(T("{p}: đổi yêu cầu hoặc ghi chú",{p})); } });
+    a.forEach((r, c) => { if(!b.has(c)) out.push(T("Bỏ {p}",{p:c+" "+(r.p||"")})); }); return out; }
+  /* Cùng tiêu đề, cùng cột, cùng thứ tự với bảng quản đốc nhập; ô vàng = vừa thay đổi, dòng gạch đỏ = đã bỏ */
+  function table(P, w, k){ const O = P.ack && !done(P) ? new Map((P.ack.rows||[]).map(r => [r.c,r])) : null, now = new Set(P.rows.map(r => r.c)), s = sp(P);
+    const row = (r, gone) => { const o = O && !gone ? O.get(r.c) || {} : null, c = (cls, v, x, y) => '<td class="'+cls+(o && (x??"")!==(y??"") ? " g" : "")+'">'+v+'</td>';
+      return '<tr'+(gone ? ' class="x"' : "")+'>'+c("c",'<b>'+esc(r.c)+'</b>',r.c,o&&o.c)+c("",esc(r.p),r.p,o&&o.p)+c("r",'<b>'+num(r.q)+'</b>',r.q,o&&o.q)+FK.map(f => c("c",fx(r)[f] ? (gone ? "✔" : '<span class="k">✔</span>') : "",fx(r)[f]?1:0,o&&fx(o)[f]?1:0)).join("")+c("r",okd(r.d) ? '<b>'+r.d.toFixed(2)+'</b>' : "–",r.d,o&&o.d)+c("",esc(r.n),r.n,o&&o.n)+'</tr>'; };
+    return '<div class="kht"><h2>'+T("Kế hoạch sản xuất tổ {a}",{a:T(AN[k])})+'</h2><div>'+T("Từ")+' '+dow(add(w,s[0]))+' '+dm(add(w,s[0]))+' '+T("đến")+' '+dow(add(w,s[1]))+' '+dmy(add(w,s[1]))+' '+T("({n} ngày)",{n:s[1]-s[0]+1})+'</div></div><div class="khs"><table><thead><tr>'+[["Mã hàng",12],["Tên sản phẩm",22],["Số lượng (tá)",10],...FK.map(f => [FL[f],10]),["Số ngày thực hiện (ngày)",11],["Ghi chú",0]].map(([h, n]) => '<th scope="col"'+(n ? ' style="width:'+n+'%"' : "")+'>'+T(h)+'</th>').join("")+'</tr></thead><tbody>'+P.rows.map(r => row(r)).join("")+(O ? [...O.values()].filter(r => !now.has(r.c)).map(r => row(r,1)).join("") : "")+'</tbody><tfoot><tr><td colspan="6" class="r">'+T("Tổng số ngày")+'</td><td class="r">'+P.rows.reduce((a, r) => a+(okd(r.d) ? r.d : 0),0).toFixed(2)+'</td><td></td></tr></tfoot></table></div>'; }
+
+  const count = () => ids().filter(i => !done(PL[i])).length;
+  /* Tab "Kế hoạch" trên iPad: cùng nội dung với cửa sổ, vẽ thẳng vào trang */
+  function page(){ const e = document.getElementById("khPage"); if(!e) return; const L = ids();
+    if(D && D.inl && PL[D.id]){ if(!e.querySelector(".khb")) draw(); return; }
+    if(D && D.busy) return; D = null;
+    if(L.length) return show(L.find(i => !done(PL[i])) || L[0], "");
+    e.innerHTML = '<div class="khx inl"><div class="khb"><div class="kht"><h2>'+T("Kế hoạch sản xuất")+'</h2></div><div class="khmu" style="text-align:center">'+(ERR==="permission-denied" ? esc(T("Firestore từ chối. Cần mở quyền cho collection {c}.",{c:CN})) : T("Chưa có kế hoạch cho tuần này và tuần sau.")+' '+T("Đang chờ quản đốc gửi kế hoạch."))+'</div></div></div>'; }
+  function show(id, who){ if(!PL[id]) return; D = {id, ver:PL[id].ver, who:who||"", pw:"", busy:false, inl:!!(A.tab && A.tab()==="on")}; draw(); const b = document.querySelector("#khLayer .khb"); if(b) b.scrollTop = 0; }
+  function close(){ const inl = D && D.inl; D = null; if(inl) page(); const e = document.getElementById("khLayer"); if(e){ e.remove(); document.body.style.overflow = ""; } }
+  function draw(){ if(!D) return; const P = PL[D.id]; if(!P) return close(); const w = D.id.slice(0,10), k = D.id.slice(11), L = ids(), ok = done(P), df = ok ? [] : diffs(P,w), pin = A.pin;
+    let e = document.getElementById(D.inl ? "khPage" : "khLayer"); if(!e && D.inl) return; if(!e){ e = document.createElement("div"); e.id = "khLayer"; e.className = "khm"; document.body.appendChild(e); document.body.style.overflow = "hidden"; }
+    const pos = (e.querySelector(".khb")||{}).scrollTop||0, ld = A.leaders(k), self = A.self(); let f = ""; SG = A.lang()+JSON.stringify(ld);
+    if(!ok && A.canAck()){ if(!self && !ld.length) f = '<div class="khe">'+T("Khu vực này chưa có tổ trưởng phụ trách. Quản đốc gán tổ trưởng trong phần Tài khoản.")+'</div>';
+      else { if(self) D.who = self[0]; f = '<form class="khf" id="khF"><label>'+T("Tổ trưởng xác nhận")+(self ? '<input value="'+esc(self[1])+'" disabled>' : '<select id="khW"><option value="">'+T("— Chọn tên —")+'</option>'+ld.map(([i, n]) => '<option value="'+esc(i)+'"'+(i===D.who ? " selected" : "")+'>'+esc(n)+'</option>').join("")+'</select>')+'</label><label>'+T(pin ? "Mã PIN" : "Mật khẩu tài khoản")+'<input id="khP" type="password" '+(pin ? 'inputmode="numeric" maxlength="8" ' : 'autocapitalize="none" ')+'autocomplete="off" value="'+esc(D.pw)+'"></label><div class="khe" id="khE" role="alert"></div><button type="submit" id="khG">'+T("Xác nhận đã nhận kế hoạch")+'</button></form>'; } }
+    e.innerHTML = (D.inl ? '<div class="khx inl">' : '<div class="khx" role="dialog" aria-modal="true" aria-label="'+T("Kế hoạch sản xuất")+'"><div class="khh"><b>'+T("Kế hoạch sản xuất")+' · '+T(AN[k])+'</b><button type="button" data-khx="1" aria-label="'+T("Đóng")+'">✕</button></div>')+'<div class="khb">'
+      +(L.length>1 ? '<div class="khp">'+L.map(i => '<button type="button" data-kh="'+i+'" aria-pressed="'+(i===D.id)+'">'+T(AN[i.slice(11)])+(L.some(x => x.slice(0,10)!==L[0].slice(0,10)) ? ' · '+wk(i.slice(0,10)) : "")+(done(PL[i]) ? ' ✔' : '<u>●</u>')+'</button>').join("")+'</div>' : "")
+      +(ok ? "" : '<div class="khn"><b>'+ttl(P)+'</b><div>'+wk(w)+', '+range(w,sp(P))+'</div>'+(!P.rows.length ? '<div>'+T("Quản đốc đã bỏ toàn bộ kế hoạch của tuần này.")+'</div>' : df.length ? '<ul>'+df.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul>' : "")+'</div>')
+      +table(P,w,k)+'<div><div class="khmu">'+esc(T("{n} gửi lúc {t}",{n:P.by||"", t:tm(P.at)}))+'</div>'+(ok ? '<div class="khok">✔ '+esc(T("{n} đã xác nhận {t}",{n:P.ack.by, t:tm(P.ack.at)}))+'</div>' : f ? "" : '<div class="khmu">'+T("Chờ tổ trưởng xác nhận")+'</div>')+'</div>'+f+'</div></div>';
+    e.querySelector(".khb").scrollTop = pos; }
+  function err(m){ const e = document.getElementById("khE"); if(e){ e.textContent = m; e.scrollIntoView({block:"nearest"}); } else A.toast(m); }
+  async function go(){ const d = D; if(!d || d.busy || !DB) return; if(A.ro()) return; const k = d.id.slice(11), self = A.self(), P = PL[d.id], me = self || A.leaders(k).find(x => x[0]===d.who);
+    if(!me) return err(T("Hãy chọn tên tổ trưởng.")); if(!d.pw) return err(T(A.pin ? "Hãy nhập mã PIN." : "Hãy nhập mật khẩu.")); if(Date.now()<lock) return err(T("Nhập sai nhiều lần. Chờ 1 phút rồi thử lại."));
+    d.busy = true; const b = document.getElementById("khG"); b.disabled = true; b.textContent = T("Đang lưu…"); const idle = () => { d.busy = false; const x = document.getElementById("khG"); if(x){ x.disabled = false; x.textContent = T("Xác nhận đã nhận kế hoạch"); } };
+    let ok = false; try{ ok = await A.check(me[0], d.pw); }catch(e){} if(D!==d) return;
+    if(!ok){ if(++fail>=5){ fail = 0; lock = Date.now()+60000; } d.pw = ""; idle(); const i = document.getElementById("khP"); if(i){ i.value = ""; i.focus(); } return err(T(A.pin ? "Sai mã PIN. Kế hoạch chưa được xác nhận." : "Sai mật khẩu. Kế hoạch chưa được xác nhận.")); }
+    fail = 0; const N = PL[d.id]; if(!N || N.ver!==P.ver || N.ver!==d.ver){ d.busy = false; if(N) show(d.id, d.who); return err(T("Quản đốc vừa sửa kế hoạch. Hãy xem lại bảng rồi xác nhận.")); }
+    const C = DB.collection(CN), ack = {ver:N.ver, by:me[1], byId:String(me[0]), at:Date.now(), rows:N.rows, span:sp(N)}, B = DB.batch();
+    B.set(C.doc("plan_"+d.id), {ack}, {merge:true}); B.set(C.doc("hist_"+d.id+"_"+String(N.ver).padStart(3,"0")), {type:"hist", ack:{by:ack.by, byId:ack.byId, at:ack.at}}, {merge:true});
+    /* Mất mạng: bản ghi nằm chờ trên máy, có mạng sẽ tự gửi */
+    const p = B.commit(); p.catch(() => {}); let r = ""; try{ r = await Promise.race([p.then(() => "ok"), new Promise(y => setTimeout(() => y("wait"), navigator.onLine===false ? 300 : 8000))]); }catch(e){ if(D===d){ idle(); err(T(e && e.code==="permission-denied" ? "Firestore từ chối. Cần mở quyền cho collection {c}." : "Chưa lưu được xác nhận. Kiểm tra mạng rồi thử lại.",{c:CN})); } return; }
+    if(r==="wait") p.catch(() => A.toast(T("Chưa lưu được xác nhận. Kiểm tra mạng rồi thử lại.")));
+    if(D===d){ if(d.inl){ d.busy = false; show(d.id); } else close(); } paint(); A.toast(r==="ok" ? T("{a}: {n} đã xác nhận kế hoạch.",{a:T(AN[k]), n:me[1]}) : T("Đã lưu xác nhận. Có mạng sẽ tự gửi cho quản đốc.")); }
+
+  document.addEventListener("click", e => { if(!e.target.closest) return; if(e.target.id==="khLayer" || e.target.closest("[data-khx]")){ if(!(D && D.busy)) close(); return; } const b = e.target.closest("[data-kh]"); if(b && !(D && D.busy)) show(b.dataset.kh); });
+  document.addEventListener("submit", e => { if(e.target.id==="khF"){ e.preventDefault(); go(); } });
+  ["input","change"].forEach(t => document.addEventListener(t, e => { if(!D) return; if(e.target.id==="khP") D.pw = e.target.value; if(e.target.id==="khW") D.who = e.target.value; }));
+  document.addEventListener("keydown", e => { if(e.key==="Escape" && D && !D.inl && !D.busy) close(); });
+  return {init, sync, bar, paint, close, count, refresh(){ if(D && D.inl && !(A.tab && A.tab()==="on") && !D.busy) D = null; sync(); paint(); if(A.tab && A.tab()==="on") page(); if(!D) return; const g = A.lang()+JSON.stringify(A.leaders(D.id.slice(11))); if(g!==SG && !D.busy && !typing()) draw(); }};
+};
+const khLeads = () => Object.values(S.acc).filter(a => a.role === "leader" && a.active !== false).sort((a, b) => a.name < b.name ? -1 : 1).map(a => [a._id, a.name]);
+const KH = KHM({ pin: true,
+  tab: () => !isDevice() ? "" : V.view === "khplan" ? "on" : "off",   // iPad máy: kế hoạch là một mục riêng, đứng sau Trang chủ
+  badge: () => { const b = document.querySelector("#nav .khtab"); if (!b) return; const n = KH.count(), o = b.querySelector(".bd"); if (o) o.remove(); if (n) b.insertAdjacentHTML("beforeend", '<span class="bd">' + n + '</span>'); b.classList.toggle("new", n > 0); }, lang: () => LANG, toast: m => toast(m),
+  me: () => S.user ? S.user.id + "/" + S.user.role : "",
+  areas: () => S.user ? ["may"] : [],
+  canAck: () => !!S.user && !S.real && (S.user.role === "device" || S.user.role === "leader"),   // quản đốc, admin, giám đốc, công nhân chỉ xem
+  self: () => S.user && S.user.role === "leader" ? [S.user.id, S.user.name] : null,
+  leaders: khLeads, ro: () => { if (!roOn()) return false; roErr(); return true; },
+  check: async (id, pw) => { const a = S.acc[id]; return !!a && a.active !== false && a.role === "leader" && await sha256(a.salt + ":" + pw) === a.hash; } });
+
 /* ================== KHỞI ĐỘNG ================== */
 async function boot(){
   document.documentElement.lang = LANG;
@@ -2900,6 +3038,7 @@ async function boot(){
     try { await FS.enablePersistence({synchronizeTabs: true}); } catch(e){}
     COL = FS.collection(COLLECTION);
     roGuard();
+    KH.init();
   } catch(e){
     $("#app").innerHTML = '<div class="boot"><img src="' + LOGO + '"><div>' + esc(T("Không tải được ứng dụng. Kiểm tra mạng rồi thử lại.")) + '</div><button class="btn" style="max-width:260px" onclick="location.reload()">' + T("Thử lại") + '</button></div>';
     return;
