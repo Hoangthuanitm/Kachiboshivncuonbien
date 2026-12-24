@@ -50,7 +50,17 @@ h3{font-size:17px;margin:18px 0 8px;color:var(--g2)}
 .btn.sm{min-height:46px;font-size:16px;width:auto;border-radius:12px}
 .btn.rj{background:#fff;color:var(--r);border:1.5px solid var(--r)}.apbtns{display:inline-flex;gap:6px;align-items:center;flex:none}
 .rjbox{border:1.5px solid var(--r);background:var(--rl);border-radius:12px;padding:10px 12px;margin-top:12px;color:#5a1010}.rjbox b{color:var(--r)}.rjbox .rjn{font-size:16px;font-weight:600;margin-top:4px;white-space:pre-wrap}.rjbox .rjh{font-size:12.5px;margin-top:6px;opacity:.8}
-.pbox.sm{max-width:520px}.phd.r{background:var(--r)}.rjinfo{font-size:14px;margin-bottom:10px;line-height:1.45}
+.pbox.sm{max-width:520px}
+.ddhead{font-size:14px;margin-bottom:12px;color:var(--mu)} .ddhead b{color:var(--tx)}
+.ddday{border:1px solid var(--bd);border-radius:12px;margin-bottom:9px;overflow:hidden}
+.ddtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--gl)}
+.ddtop .dd{font-weight:800;font-variant-numeric:tabular-nums}
+.ddtop .rtw{display:flex;align-items:center;gap:10px}
+.ddtop .q{font-weight:800;font-variant-numeric:tabular-nums}
+.ddsub{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 12px;font-size:13.5px;border-top:1px solid var(--bd)}
+.ddsub .l{line-height:1.4;min-width:0} .ddsub .l .code{font-weight:700}
+.ddsub .r2{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.ddsub .b2{display:block;color:var(--r);font-weight:700;font-size:11.5px;margin-top:1px}.phd.r{background:var(--r)}.rjinfo{font-size:14px;margin-bottom:10px;line-height:1.45}
 .it.rjit{border-left:5px solid var(--r)}.it.rjit .t2.rjr{color:var(--r);font-weight:600;margin-top:3px}
 .btn[disabled]{opacity:.5}
 .bigscan{min-height:116px;font-size:24px;border-radius:20px;flex-direction:column;gap:6px;box-shadow:0 6px 18px rgba(47,109,66,.3)}
@@ -68,7 +78,7 @@ h3{font-size:17px;margin:18px 0 8px;color:var(--g2)}
 .brokebar small{font-weight:600;color:#8a3b3b}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px}
-.stat b{font-size:26px;display:block}.stat span{font-size:14px;color:var(--mu)}
+.stat b{font-size:clamp(20px,6vw,26px);display:block;line-height:1.15}.stat span{font-size:14px;color:var(--mu)}
 /* Lists */
 .it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--bd);border-left:6px solid var(--g);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;min-height:68px}
 .it.r{border-left-color:var(--r)}.it.a{border-left-color:#E0A100}.it.m{border-left-color:#9aa39d}.it.o{border-left-color:var(--o)}
@@ -402,7 +412,7 @@ nav.bn button.khtab.new{background:#FBF3A6;color:#24563A}
 <script>
 "use strict";
 /* ================== CẤU HÌNH ================== */
-const VERSION = "18/12/2026 09:30";
+const VERSION = "24/12/2026 08:50";
 const COLLECTION = "kachiboshicuonbien";              // collection riêng của app Máy may
 const firebaseConfig = {   // project kachiboshivn (app Máy may)
   apiKey: "AIzaSyDeL5Kyz72Y3PAH6A3bQghDPGbK0oEKWE4",
@@ -1662,7 +1672,7 @@ function saveIncUpd0(){
    Số lượng lưu bằng ĐÔI, nhập theo tá + đôi (1 tá = 12 đôi). Tỷ lệ loại 2 = hàng loại 2 ÷ sản lượng thực tế.
    Đọc ít: cả tháng chỉ khoảng 30 tài liệu. */
 const canDaily = () => !!S.user && (isDevice() || ["leader", "manager", "admin"].indexOf(S.user.role) >= 0);
-const qtyText = n => { n = Math.max(0, Math.round(+n || 0)); return [Math.floor(n / 12) ? Math.floor(n / 12) + " " + T("tá") : "", n % 12 ? (n % 12) + " " + T("đôi") : ""].filter(Boolean).join(" ") || "0"; };
+const qtyText = n => { n = Math.max(0, Math.round(+n || 0)); return [Math.floor(n / 12) ? Math.floor(n / 12) + "\u00A0" + T("tá") : "", n % 12 ? (n % 12) + "\u00A0" + T("đôi") : ""].filter(Boolean).join(" ") || "0"; };
 const rateText = (q, b) => q > 0 ? (Math.round(b * 1000 / q) / 10) + "%" : "–";
 const rateCls = (q, b) => !(q > 0) ? "" : b > 0 ? "r" : "g";
 const rateHtml = (q, b) => '<span class="rt ' + rateCls(q, b) + '">' + rateText(q, b) + '</span>';
@@ -1939,12 +1949,41 @@ function dayCard(m){
   h += '<div class="card"><div class="b" style="margin-bottom:6px">' + esc(T("Nguyên nhân hàng loại 2")) + '</div>' + (CL.length ? '<div class="scroll"><table class="t"><thead><tr><th>' + esc(T("Nguyên nhân")) + '</th><th class="n">' + esc(T("Số lượng")) + '</th><th class="n">' + esc(T("Tỷ lệ")) + '</th><th class="n">' + esc(T("Cộng dồn")) + '</th></tr></thead><tbody>' +
     CL.map(([k, v]) => { const top = acc < ct * 0.8; acc += v; return '<tr' + (top ? ' class="pareto80"' : "") + '><td>' + esc(k) + '<div class="ptbar" style="width:' + (v * 100 / CL[0][1]) + '%"></div></td><td class="n">' + esc(qtyText(v)) + '</td><td class="n">' + Math.round(v * 1000 / ct) / 10 + '%</td><td class="n">' + Math.round(acc * 1000 / ct) / 10 + '%</td></tr>'; }).join("") +
     '</tbody></table></div><div class="mu sm" style="margin-top:4px">' + esc(T("Chữ đậm: nhóm nguyên nhân chiếm 80% đầu.")) + '</div>' : '<div class="mu sm">' + esc(T("Tháng này không có hàng loại 2.")) + '</div>') + '</div>';
-  // theo mã hàng / theo máy
-  const tbl = (title, g, lab) => '<div class="card"><div class="b" style="margin-bottom:6px">' + esc(T(title)) + '</div><div class="scroll"><table class="t"><thead><tr><th>' + esc(T(lab)) + '</th><th class="n">' + esc(T("Sản lượng")) + '</th><th class="n">' + esc(T("Loại 2")) + '</th><th class="n">' + esc(T("Tỷ lệ loại 2")) + '</th></tr></thead><tbody>' +
-    Object.entries(g).sort((a, b) => b[1].b - a[1].b || b[1].q - a[1].q).map(([k, o]) => '<tr><td>' + k + '</td><td class="n">' + esc(qtyText(o.q)) + '</td><td class="n"' + (o.b ? ' style="color:var(--r);font-weight:700"' : "") + '>' + esc(qtyText(o.b)) + '</td><td class="n">' + rateHtml(o.q, o.b) + '</td></tr>').join("") + '</tbody></table></div></div>';
-  const gs = grp(x => esc(x.e.sewer || "–")), gp = grp(x => esc(x.l.product || "–")), gm = grp(x => '<span class="code">' + esc(x.c) + '</span> ' + esc(x.e.devName || devName(x.c)));
-  h += tbl("Theo người may", gs, "Người may") + tbl("Theo mã hàng", gp, "Mã hàng") + tbl("Theo máy", gm, "Máy") + '</div>';
+  // theo người may / mã hàng / máy — có nút "Chi tiết" (bên trái cột Sản lượng) để xem từng ngày
+  const grpRaw = keyFn => { const g = {}; L.forEach(x => { const k = keyFn(x); const o = g[k] = g[k] || {q: 0, b: 0}; o.q += +x.l.qty || 0; o.b += +x.l.b2 || 0; }); return g; };
+  const tbl = (title, lab, kind, keyFn, labelFn) => { const g = grpRaw(keyFn);
+    return '<div class="card"><div class="b" style="margin-bottom:6px">' + esc(T(title)) + '</div><div class="scroll"><table class="t"><thead><tr><th>' + esc(T(lab)) + '</th><th></th><th class="n">' + esc(T("Sản lượng")) + '</th><th class="n">' + esc(T("Loại 2")) + '</th><th class="n">' + esc(T("Tỷ lệ loại 2")) + '</th></tr></thead><tbody>' +
+    Object.entries(g).sort((a, b) => b[1].b - a[1].b || b[1].q - a[1].q).map(([k, o]) => '<tr><td>' + labelFn(k) + '</td>' +
+      '<td class="n"><button class="btn sm w" style="padding:5px 9px;white-space:nowrap" onclick="dayDetail(\'' + kind + '\',\'' + encodeURIComponent(k) + '\')">' + ic("list") + esc(T("Chi tiết")) + '</button></td>' +
+      '<td class="n">' + esc(qtyText(o.q)) + '</td><td class="n"' + (o.b ? ' style="color:var(--r);font-weight:700"' : "") + '>' + esc(qtyText(o.b)) + '</td><td class="n">' + rateHtml(o.q, o.b) + '</td></tr>').join("") + '</tbody></table></div></div>';
+  };
+  h += tbl("Theo người may", "Người may", "sewer", x => x.e.sewer || "–", k => esc(k))
+     + tbl("Theo mã hàng", "Mã hàng", "product", x => x.l.product || "–", k => esc(k))
+     + tbl("Theo máy", "Máy", "machine", x => x.c, k => '<span class="code">' + esc(k) + '</span> ' + esc(devName(k))) + '</div>';
   return h;
+}
+/* Chi tiết sản lượng theo ngày của 1 người may / mã hàng / máy */
+function dayDetail(kind, encKey){
+  const key = decodeURIComponent(encKey), m = F.repM, L = dayLines(F.repCache["d" + m] || []);
+  const keyFn = kind === "sewer" ? (x => x.e.sewer || "–") : kind === "product" ? (x => x.l.product || "–") : (x => x.c);
+  const rows = L.filter(x => String(keyFn(x)) === key);
+  const byDate = {}; rows.forEach(x => (byDate[x.date] = byDate[x.date] || []).push(x));
+  const dates = Object.keys(byDate).sort((a, b) => a < b ? 1 : -1);   // mới nhất trước
+  const tq = rows.reduce((a, x) => a + (+x.l.qty || 0), 0), tb = rows.reduce((a, x) => a + (+x.l.b2 || 0), 0);
+  const label = kind === "sewer" ? T("Người may") : kind === "product" ? T("Mã hàng") : T("Máy");
+  const keyHtml = kind === "machine" ? '<span class="code">' + esc(key) + '</span> ' + esc(devName(key)) : esc(key);
+  const sub = x => kind === "sewer" ? ('<span class="code">' + esc(x.c) + '</span> ' + esc(x.e.devName || devName(x.c)) + (x.l.product ? ' · ' + esc(x.l.product) : ""))
+    : kind === "product" ? ('<span class="code">' + esc(x.c) + '</span> ' + esc(x.e.devName || devName(x.c)) + (x.e.sewer ? ' · ' + esc(x.e.sewer) : ""))
+    : ((x.l.product ? esc(x.l.product) : "–") + (x.e.sewer ? ' · ' + esc(x.e.sewer) : ""));
+  let body = '<div class="ddhead">' + esc(label) + ': <b>' + keyHtml + '</b></div>';
+  body += '<div class="stats" style="margin-bottom:12px">' + stat(qtyText(tq), T("Sản lượng")) + stat(qtyText(tb), T("Hàng loại 2"), tb ? "var(--r)" : "") +
+    stat(rateText(tq, tb), T("Tỷ lệ loại 2"), tb ? "var(--r)" : "var(--g)") + stat(dates.length, T("Số ngày")) + '</div>';
+  if (!dates.length) return cntPopShell(T("Chi tiết sản lượng theo ngày"), false, body + '<div class="cnone">' + esc(T("Không có dữ liệu.")) + '</div>');
+  body += dates.map(d => { const it = byDate[d], dq = it.reduce((a, x) => a + (+x.l.qty || 0), 0), db = it.reduce((a, x) => a + (+x.l.b2 || 0), 0);
+    return '<div class="ddday"><div class="ddtop"><span class="dd">' + esc(fmtD(d)) + '</span><span class="rtw"><b class="q">' + esc(qtyText(dq)) + '</b>' + rateHtml(dq, db) + '</span></div>' +
+      it.map(x => '<div class="ddsub"><span class="l">' + sub(x) + '</span><span class="r2">' + esc(qtyText(x.l.qty)) + (x.l.b2 ? '<span class="b2">' + esc(T("loại 2")) + ' ' + esc(qtyText(x.l.b2)) + '</span>' : "") + '</span></div>').join("") +
+      '</div>'; }).join("");
+  cntPopShell(T("Chi tiết sản lượng theo ngày"), false, body);
 }
 /* Xuất CSV báo cáo cuối ngày của tháng (mỗi dòng = 1 máy × 1 mã hàng × 1 ngày) */
 async function dayCsv(m){
@@ -3078,6 +3117,9 @@ window.addEventListener("hashchange", () => {
 
 /* ================== TỪ ĐIỂN TIẾNG NHẬT ================== */
 const JA = {
+"Chi tiết sản lượng theo ngày": "日別の生産数の詳細",
+"loại 2": "B品",
+"Không có dữ liệu.": "データがありません。",
 "XOÁ BÁO CÁO NÀY": "この報告を削除",
 "Xoá báo cáo sự cố": "故障報告の削除",
 "Linh kiện: {p}": "部品：{p}",
